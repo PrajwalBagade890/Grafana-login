@@ -1,0 +1,11 @@
+groups:
+  - name: jvm-alerts
+    rules:
+      - alert: HighJvmMemoryUsage
+        expr: 100 * sum by (instance) (jvm_memory_used_bytes{area="heap"}) / sum by (instance) (jvm_memory_max_bytes{area="heap"} > 0) > 80
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: JVM heap usage is high
+          description: JVM heap usage exceeds configured threshold.
